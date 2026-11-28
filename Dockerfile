@@ -1,12 +1,15 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 
 RUN apt update && \
-    apt install -y gcc-arm-none-eabi \
+    apt install -y \
+    gcc-arm-none-eabi \
     build-essential \
     git \
-    python3 \
     cmake \
+    libgmp-dev libmpfr-dev libmpc-dev \
+    zip \
     protobuf-c-compiler \
+    python3 \
     python3-pyelftools \
     python3-usb \
     python3-pip
@@ -17,5 +20,6 @@ RUN apt update && \
 # venv but that seems redundant for a container where we're managing the
 # environment. 
 RUN pip install --break-system-packages \
+    cryptography \
     pyhy \
     ar
